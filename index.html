@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+.container {
+  max-width: 500px;
+  margin: 0 auto;
+}
+.form-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 1.8rem;
+}
+.form-group {
+  margin-bottom: 20px;
+}
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-weight: 500;
+}
+input, select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e1e1e1;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+input.error, select.error {
+  border-color: #e74c3c;
+}
+.error-message {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-top: 5px;
+  display: none;
+}
+.error-message.show {
+  display: block;
+}
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* ID Card Styles */
+.id-card {
+  display: none;
+  margin-top: 30px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 20px;
+  padding: 30px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.id-card.show {
+  display: block;
+  animation: slideUp 0.5s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.id-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(102, 126, 234, 0.3) 0%, transparent 70%);
+}
+.card-header {
+  text-align: center;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  position: relative;
+}
+.card-header h2 {
+  font-size: 1.2rem;
+  color: #667eea;
+  margin-bottom: 5px;
+}
+.card-header h3 {
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+.card-body {
+  position: relative;
+}
+.card-row {
+  display: flex;
+  margin-bottom: 12px;
+}
+.card-label {
+  width: 100px;
+  color: #667eea;
+  font-size: 0.85rem;
+}
+.card-value {
+  flex: 1;
+  font-weight: 500;
+}
+.student-id {
+  text-align: center;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid rgba(255, 255, 255, 0.2);
+}
+.student-id span {
+  display: block;
+  font-size: 0.8rem;
+  color: #667eea;
+  margin-bottom: 5px;
+}
+.student-id strong {
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+}
+.card-photo {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  margin: 0 auto 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="form-card">
+    <h1>&#127979; Student Registration</h1>
+
+    <form id="registrationForm">
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name">
+        <div class="error-message" id="nameError">Please enter your name</div>
+      </div>
+
+      <div class="form-group">
+        <label for="rollNo">Roll Number</label>
+        <input type="text" id="rollNo" placeholder="Enter your roll number">
+        <div class="error-message" id="rollNoError">Please enter your roll number</div>
+      </div>
+
+      <div class="form-group">
+        <label for="branch">Branch</label>
+        <select id="branch">
+          <option value="">Select your branch</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Mechanical">Mechanical</option>
+          <option value="Civil">Civil</option>
+          <option value="Electrical">Electrical</option>
+        </select>
+        <div class="error-message" id="branchError">Please select your branch</div>
+      </div>
+
+      <!-- Semester field added to match the ID card's semester row -->
+      <div class="form-group">
+        <label for="semester">Semester</label>
+        <select id="semester">
+          <option value="">Select semester</option>
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+          <option value="3">Semester 3</option>
+          <option value="4">Semester 4</option>
+          <option value="5">Semester 5</option>
+          <option value="6">Semester 6</option>
+          <option value="7">Semester 7</option>
+          <option value="8">Semester 8</option>
+        </select>
+        <div class="error-message" id="semesterError">Please select your semester</div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email">
+        <div class="error-message" id="emailError">Please enter a valid email</div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter your 10-digit phone number">
+        <div class="error-message" id="phoneError">Please enter a valid 10-digit phone number</div>
+      </div>
+
+      <button type="submit" class="submit-btn">Generate ID Card</button>
+    </form>
+  </div>
+
+  <!-- Generated ID Card -->
+  <div class="id-card" id="idCard">
+    <div class="card-header">
+      <h2>UNIVERSITY OF TECHNOLOGY</h2>
+      <h3>Student Identity Card</h3>
+    </div>
+    <div class="card-body">
+      <div class="card-photo" id="cardPhoto"></div>
+      <div class="card-row">
+        <span class="card-label">Name:</span>
+        <span class="card-value" id="cardName"></span>
+      </div>
+      <div class="card-row">
+        <span class="card-label">Roll No:</span>
+        <span class="card-value" id="cardRollNo"></span>
+      </div>
+      <div class="card-row">
+        <span class="card-label">Branch:</span>
+        <span class="card-value" id="cardBranch"></span>
+      </div>
+      <div class="card-row">
+        <span class="card-label">Semester:</span>
+        <span class="card-value" id="cardSemester"></span>
+      </div>
+      <div class="card-row">
+        <span class="card-label">Email:</span>
+        <span class="card-value" id="cardEmail"></span>
+      </div>
+      <div class="card-row">
+        <span class="card-label">Phone:</span>
+        <span class="card-value" id="cardPhone"></span>
+      </div>
+      <div class="student-id">
+        <span>Student ID</span>
+        <strong id="studentId"></strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DOM References ====================
+
+// Form element
+const form = document.getElementById('registrationForm');
+
+// ID card container
+const idCard = document.getElementById('idCard');
+
+// Form field references
+const fields = {
+  name:     document.getElementById('name'),
+  rollNo:   document.getElementById('rollNo'),
+  branch:   document.getElementById('branch'),
+  semester: document.getElementById('semester'),
+  email:    document.getElementById('email'),
+  phone:    document.getElementById('phone')
+};
+
+// Error message references
+const errors = {
+  name:     document.getElementById('nameError'),
+  rollNo:   document.getElementById('rollNoError'),
+  branch:   document.getElementById('branchError'),
+  semester: document.getElementById('semesterError'),
+  email:    document.getElementById('emailError'),
+  phone:    document.getElementById('phoneError')
+};
+
+// Card display element references
+const cardElements = {
+  name:      document.getElementById('cardName'),
+  rollNo:    document.getElementById('cardRollNo'),
+  branch:    document.getElementById('cardBranch'),
+  semester:  document.getElementById('cardSemester'),
+  email:     document.getElementById('cardEmail'),
+  phone:     document.getElementById('cardPhone'),
+  studentId: document.getElementById('studentId'),
+  photo:     document.getElementById('cardPhoto')
+};
+
+// ==================== Utility / Validation Functions ====================
+
+// Validate email format
+const isValidEmail = (email) => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+};
+
+// Validate phone: exactly 10 digits after stripping non-numeric characters
+const isValidPhone = (phone) => {
+  const phoneRegex = /^\d{10}$/;
+  return phoneRegex.test(phone.replace(/\D/g, ''));
+};
+
+// Show error state on a field
+const showError = (field, errorElement) => {
+  field.classList.add('error');
+  errorElement.classList.add('show');
+};
+
+// Clear error state on a field
+const hideError = (field, errorElement) => {
+  field.classList.remove('error');
+  errorElement.classList.remove('show');
+};
+
+// Validate all form fields; returns true only if every field passes
+const validateForm = () => {
+  let isValid = true;
+
+  // Validate name
+  if (fields.name.value.trim() === '') {
+    showError(fields.name, errors.name);
+    isValid = false;
+  } else {
+    hideError(fields.name, errors.name);
+  }
+
+  // Validate roll number
+  if (fields.rollNo.value.trim() === '') {
+    showError(fields.rollNo, errors.rollNo);
+    isValid = false;
+  } else {
+    hideError(fields.rollNo, errors.rollNo);
+  }
+
+  // Validate branch
+  if (fields.branch.value === '') {
+    showError(fields.branch, errors.branch);
+    isValid = false;
+  } else {
+    hideError(fields.branch, errors.branch);
+  }
+
+  // Validate semester
+  if (fields.semester.value === '') {
+    showError(fields.semester, errors.semester);
+    isValid = false;
+  } else {
+    hideError(fields.semester, errors.semester);
+  }
+
+  // Validate email
+  if (!isValidEmail(fields.email.value)) {
+    showError(fields.email, errors.email);
+    isValid = false;
+  } else {
+    hideError(fields.email, errors.email);
+  }
+
+  // Validate phone
+  if (!isValidPhone(fields.phone.value)) {
+    showError(fields.phone, errors.phone);
+    isValid = false;
+  } else {
+    hideError(fields.phone, errors.phone);
+  }
+
+  return isValid;
+};
+
+// Generate a unique student ID from branch code, year, and roll number
+const generateStudentId = (rollNo, branch) => {
+  const branchCode = branch.substring(0, 3).toUpperCase();
+  const year = new Date().getFullYear();
+  return `${branchCode}${year}${rollNo}`;
+};
+
+// Derive initials from full name for the photo placeholder
+const getInitials = (name) => {
+  const names = name.trim().split(' ');
+  if (names.length >= 2) {
+    return (names[0][0] + names[names.length - 1][0]).toUpperCase();
+  }
+  return name.substring(0, 2).toUpperCase();
+};
+
+// Populate and display the ID card from collected student data
+const displayIdCard = (studentData) => {
+  const { name, rollNo, branch, semester, email, phone } = studentData;
+
+  cardElements.name.textContent      = name;
+  cardElements.rollNo.textContent    = rollNo;
+  cardElements.branch.textContent    = branch;
+  cardElements.semester.textContent  = `Semester ${semester}`;
+  cardElements.email.textContent     = email;
+  cardElements.phone.textContent     = phone;
+  cardElements.studentId.textContent = generateStudentId(rollNo, branch);
+  cardElements.photo.textContent     = getInitials(name);
+
+  // Show the card with animation
+  idCard.classList.add('show');
+
+  // Scroll smoothly to the card
+  idCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+// ==================== Event Handlers ====================
+
+// Handle form submission
+const handleSubmit = (event) => {
+  event.preventDefault();
+  if (validateForm()) {
+    const studentData = {
+      name:     fields.name.value.trim(),
+      rollNo:   fields.rollNo.value.trim(),
+      branch:   fields.branch.value,
+      semester: fields.semester.value,
+      email:    fields.email.value.trim(),
+      phone:    fields.phone.value.trim()
+    };
+    displayIdCard(studentData);
+  }
+};
+
+// Returns a focus handler that clears the error for a given field name
+const handleFocus = (fieldName) => () => {
+  hideError(fields[fieldName], errors[fieldName]);
+};
+
+// ==================== Event Listeners ====================
+
+// Attach submit handler
+form.addEventListener('submit', handleSubmit);
+
+// Attach focus handlers to clear errors when the user re-enters a field
+Object.keys(fields).forEach((fieldName) => {
+  fields[fieldName].addEventListener('focus', handleFocus(fieldName));
+});
+</script>
+</body>
+</html>
